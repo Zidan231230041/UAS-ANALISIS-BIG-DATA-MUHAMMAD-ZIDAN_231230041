@@ -159,7 +159,7 @@ elif menu == "Simulasi Prediksi Karyawan":
         input_data["BusinessTravel"] = business_travel
         input_data["WorkLifeBalance"] = work_life_balance
 
-       input_df = pd.DataFrame([{col: input_data[col] if col in input_data else (float(df[col].median()) if (col in df.columns and pd.api.types.is_numeric_dtype(df[col])) else (int(label_encoders[col].transform([str(df[col].mode()[0])])[0]) if (col in df.columns and col in label_encoders) else 0)) for col in feature_cols}])
+        input_df = pd.DataFrame([{col: input_data[col] if col in input_data else (float(df[col].median()) if (col in df.columns and pd.api.types.is_numeric_dtype(df[col])) else (int(label_encoders[col].transform([str(df[col].mode()[0])])[0]) if (col in df.columns and col in label_encoders) else 0)) for col in feature_cols}])
 
         # Encoding kategorikal
         for col, le in label_encoders.items():
