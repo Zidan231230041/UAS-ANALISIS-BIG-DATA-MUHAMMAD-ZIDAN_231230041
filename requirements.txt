@@ -4,4 +4,4 @@ numpy
 matplotlib
 seaborn
 joblib
-scikit-learn==ANGKA_VERSI_KAMU
+scikit-learn==1.6.1
