@@ -128,7 +128,7 @@ elif menu == "Simulasi Prediksi Karyawan":
             job_satisfaction = st.selectbox("Kepuasan Kerja (1-4)", [1, 2, 3, 4], index=2)
             department = st.selectbox("Departemen", sorted(df["Department"].unique()))
 
-        with col3:
+   with col3:
             job_role = st.selectbox("Jabatan (JobRole)", sorted(df["JobRole"].unique()))
             marital_status = st.selectbox("Status Pernikahan", sorted(df["MaritalStatus"].unique()))
             business_travel = st.selectbox("Frekuensi Perjalanan Dinas", sorted(df["BusinessTravel"].unique()))
@@ -141,10 +141,13 @@ elif menu == "Simulasi Prediksi Karyawan":
         input_data = {}
         for col in feature_cols:
             if col in df.columns:
-                if df[col].dtype == "object":
-                    input_data[col] = df[col].mode()[0]
+                if pd.api.types.is_numeric_dtype(df[col]):
+                    input_data[col] = float(df[col].median())
+                else:
+                    input_data[col] = str(df[col].mode()[0])
             else:
-                    input_data[col] = float(df[col].median()) if pd.api.types.is_numeric_dtype(df[col]) else (int(label_encoders[col].transform([str(df[col].mode()[0])])[0]) if col in label_encoders else 0)
+                input_data[col] = 0
+
         # Timpa dengan input dari pengguna
         input_data["Age"] = age
         input_data["MonthlyIncome"] = monthly_income
@@ -159,12 +162,12 @@ elif menu == "Simulasi Prediksi Karyawan":
         input_data["BusinessTravel"] = business_travel
         input_data["WorkLifeBalance"] = work_life_balance
 
-        input_df = pd.DataFrame([{col: input_data[col] if col in input_data else (float(df[col].median()) if (col in df.columns and pd.api.types.is_numeric_dtype(df[col])) else (int(label_encoders[col].transform([str(df[col].mode()[0])])[0]) if (col in df.columns and col in label_encoders) else 0)) for col in feature_cols}])
+        input_df = pd.DataFrame([input_data])[feature_cols]
 
         # Encoding kategorikal
         for col, le in label_encoders.items():
             if col in input_df.columns:
-                input_df[col] = le.transform(input_df[col])
+                input_df[col] = le.transform(input_df[col].astype(str))
 
         # Normalisasi menggunakan scaler dari Colab
         input_scaled = scaler.transform(input_df)
