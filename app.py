@@ -143,9 +143,8 @@ elif menu == "Simulasi Prediksi Karyawan":
             if col in df.columns:
                 if df[col].dtype == "object":
                     input_data[col] = df[col].mode()[0]
-                else:
-                input_data[col] = float(df[col].median()) if pd.api.types.is_numeric_dtype(df[col]) else (int(label_encoders[col].transform([str(df[col].mode()[0])])[0]) if col in label_encoders else 0)
-
+               else:
+                    input_data[col] = float(df[col].median()) if pd.api.types.is_numeric_dtype(df[col]) else (int(label_encoders[col].transform([str(df[col].mode()[0])])[0]) if col in label_encoders else 0)
         # Timpa dengan input dari pengguna
         input_data["Age"] = age
         input_data["MonthlyIncome"] = monthly_income
