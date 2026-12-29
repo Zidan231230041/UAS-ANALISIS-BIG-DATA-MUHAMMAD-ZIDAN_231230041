@@ -128,7 +128,7 @@ elif menu == "Simulasi Prediksi Karyawan":
             job_satisfaction = st.selectbox("Kepuasan Kerja (1-4)", [1, 2, 3, 4], index=2)
             department = st.selectbox("Departemen", sorted(df["Department"].unique()))
 
-   with col3:
+        with col3:
             job_role = st.selectbox("Jabatan (JobRole)", sorted(df["JobRole"].unique()))
             marital_status = st.selectbox("Status Pernikahan", sorted(df["MaritalStatus"].unique()))
             business_travel = st.selectbox("Frekuensi Perjalanan Dinas", sorted(df["BusinessTravel"].unique()))
